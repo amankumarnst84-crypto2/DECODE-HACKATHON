@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Source Code Explorer (Dark Mode)</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* CSS Specific to the File Explorer View, added inline for simplicity */
+
+        .source-main {
+            padding-top: 24px;
+        }
+        
+        /* 1. Branch Selector and Commit Info Bar */
+        .branch-commit-bar {
+            background-color: #161b22; /* Darker than background */
+            border: 1px solid #30363d;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .branch-info {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #c9d1d9; /* Light text color */
+        }
+        
+        .branch-selector {
+            background-color: #24292f;
+            color: #58a6ff; /* Blue text for link/button */
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-right: 12px;
+            font-weight: 600;
+            border: 1px solid #30363d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .branch-selector i {
+            margin-right: 6px;
+        }
+
+        .commits-link {
+            color: #58a6ff;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .commits-link span {
+            color: #c9d1d9;
+            margin-left: 5px;
+        }
+
+        .new-file-btn {
+            background-color: #24292f;
+            color: #c9d1d9;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .new-file-btn:hover {
+            background-color: #30363d;
+        }
+
+        /* 2. Commit Message Bar */
+        .latest-commit-bar {
+            background-color: #0d1117; /* Same as background for separation */
+            border: 1px solid #30363d;
+            border-top: none;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #8b949e;
+            font-size: 12px;
+        }
+
+        .commit-message-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .commit-message-group img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .commit-message-group .commit-link {
+            font-weight: 600;
+            color: #58a6ff;
+            margin-right: 10px;
+        }
+
+        .commit-hash {
+            color: #8b949e;
+            font-family: monospace;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+
+        /* 3. File Explorer List */
+        .file-explorer-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-top: none;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid #30363d;
+            color: #c9d1d9;
+            transition: background-color 0.2s;
+        }
+        
+        /* Remove the top border from the first item if needed, but it's part of the last commit bar */
+        .file-explorer-list .file-item:first-child {
+             border-top: none;
+        }
+
+        .file-item:hover {
+            background-color: #24292f;
+        }
+
+        .file-name {
+            flex-basis: 35%;
+            display: flex;
+            align-items: center;
+        }
+
+        .file-name i {
+            margin-right: 10px;
+            color: #8b949e;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        .file-name a {
+            color: #58a6ff;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-commit-message {
+            flex-basis: 45%;
+            color: #8b949e;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-commit-info {
+            flex-basis: 20%;
+            text-align: right;
+            color: #8b949e;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .file-commit-info a {
+            color: #c9d1d9;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="container global-nav">
+            <nav class="nav-left">
+                <a href="/explorer" class="github-logo"><i class="fa-brands fa-github fa-2x"></i></a>
+                <a href="/explorer">Code Explorer</a>
+                <a href="/issues">Issues</a>
+                <a href="/pulls">Pull Requests</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/status">Status Board</a>
+                <a href="/contributors">Contributors</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search or jump to...">
+                    <span>/</span>
+                </div>
+                <button class="sign-in-btn">Sign in</button>
+                <button class="sign-up-btn">Sign up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="repo-header-bar">
+        <div class="container repo-header-content">
+            <h1 class="repo-name"><i class="fa-solid fa-book"></i> GitPhylax / main-repo</h1>
+            <nav class="repo-tabs">
+                <a href="/explorer" class="active"><i class="fa-solid fa-code"></i> Code</a>
+                <a href="/issues"><i class="fa-solid fa-circle-dot"></i> Issues <span class="badge">12</span></a>
+                <a href="/pulls"><i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="badge">5</span></a>
+                <a href="/analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="/status"><i class="fa-solid fa-table-list"></i> Status Board</a>
+                <a href="/contributors"><i class="fa-solid fa-users"></i> Contributors</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container source-main">
+        
+        <div class="branch-commit-bar">
+            <div class="branch-info">
+                <span class="branch-selector">
+                    <i class="fa-solid fa-code-branch"></i>
+                    main
+                    <i class="fa-solid fa-caret-down" style="margin-left: 8px; margin-right: 0;"></i>
+                </span>
+                <a href="#" class="commits-link"><i class="fa-solid fa-code-commit"></i> <span>157 Commits</span></a>
+            </div>
+            <div class="actions">
+                <button class="new-file-btn">New File</button>
+                <button class="new-file-btn"><i class="fa-solid fa-download"></i> Code</button>
+            </div>
+        </div>
+
+        <div class="latest-commit-bar">
+            <div class="commit-message-group">
+                <img src="https://via.placeholder.com/24/30363d/c9d1d9?text=SC" alt="User Avatar">
+                <a href="#" class="commit-link">Sarah Chen</a>
+                <span style="font-weight: 500;">Update README and project structure</span>
+                <span class="commit-hash">2f3e8f9</span>
+            </div>
+            <div class="commit-info">
+                Committed 2 days ago
+            </div>
+        </div>
+
+
+        <div class="file-explorer">
+            <ul class="file-explorer-list">
+                
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-folder"></i>
+                        <a href="#">.github</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Add GitHub Actions workflow
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Mike Johnson</a> committed 1 month ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-folder"></i>
+                        <a href="#">src</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Minor fixes to core logic
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Alex Rodriguez</a> committed 3 hours ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-brands fa-js-square"></i>
+                        <a href="#">server.js</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Implement Express signin route with redirection
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Sarah Chen</a> committed 3 hours ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-brands fa-html5"></i>
+                        <a href="#">login.html</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Add AJAX submission logic and redirect
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Sarah Chen</a> committed 3 hours ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-brands fa-css3-alt"></i>
+                        <a href="#">style.css</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Update dark theme variables
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Liam O'Connell</a> committed 1 week ago
+                    </div>
+                </li>
+                
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-file-code"></i>
+                        <a href="#">package.json</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Update dependencies to latest versions
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Emma Wilson</a> committed 5 days ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-image"></i>
+                        <a href="#">logo.png</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Replace old logo image to a larger res placeholder
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Sarah Chen</a> committed 2 days ago
+                    </div>
+                </li>
+
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-file-alt"></i>
+                        <a href="#">README.md</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Update README and project structure
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Sarah Chen</a> committed 2 days ago
+                    </div>
+                </li>
+                
+                <li class="file-item">
+                    <div class="file-name">
+                        <i class="fa-solid fa-file-alt"></i>
+                        <a href="#">LICENSE</a>
+                    </div>
+                    <div class="file-commit-message">
+                        Add MIT License
+                    </div>
+                    <div class="file-commit-info">
+                        <a href="#">Mike Johnson</a> committed 1 year ago
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+        
+    </main>
+</body>
+</html>

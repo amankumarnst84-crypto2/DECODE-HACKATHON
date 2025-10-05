@@ -1,0 +1,53 @@
+/* ========================================================= */
+/* 6. Simplified Contributor List Styles (Appended) */
+/* ========================================================= */
+
+.contributor-list-item {
+    /* Reuses the styling from .issue-item but removes the icon */
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #30363d; /* Using your dark theme border color */
+}
+
+.contributor-list-item:last-child {
+    border-bottom: none;
+}
+
+.contributor-list-item:hover {
+    background-color: #1a222c; /* Slightly darker hover for visual feedback */
+    cursor: pointer;
+}
+
+.contributor-name-link {
+    color: #58a6ff; /* Link blue color */
+}
+
+.points-badge {
+    /* Styling for the EXP/Points counter */
+    font-size: 24px;
+    font-weight: 700;
+    color: #3fb950; /* Green color for points */
+    margin-left: 20px;
+    text-align: right;
+    line-height: 1;
+}
+
+.points-badge small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8b949e;
+}
+
+.rank-tag {
+    display: inline-block;
+    background-color: #58a6ff; /* Blue background for rank */
+    color: #0d1117;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 8px;
+    vertical-align: top;
+}

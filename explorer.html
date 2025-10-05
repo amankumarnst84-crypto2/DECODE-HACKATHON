@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>GitPhylax — Auth</title>
+    <style>
+      /* Load Inter font */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+      
+      :root {
+        /* Color tokens (exactly 5 total) */
+        --bg: #0d1117;          /* background */
+        --surface: #24292f;     /* cards / inputs */
+        --text: #e5e7eb;        /* main text and borders */
+        --primary: #22d3ee;     /* brand teal/cyan */
+        --accent: #f59e0b;      /* subtle accent (focus/hover) */
+
+        /* Radius token */
+        --radius: 12px;
+      }
+
+      /* Base reset */
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      /* Logo/Brand */
+      .brand {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      /* Main container */
+      .auth-container {
+        background-color: var(--surface);
+        padding: 30px;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      /* Form headers and tabs */
+      .auth-tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--bg);
+      }
+      .tab-link {
+        flex: 1;
+        text-align: center;
+        padding: 10px 0;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text);
+        border-bottom: 2px solid transparent;
+        transition: border-bottom-color 0.2s;
+      }
+      .tab-link.active {
+        border-bottom-color: var(--primary);
+        color: var(--primary);
+      }
+      
+      /* Forms */
+      .auth-form {
+        display: none;
+      }
+      .auth-form.active {
+        display: block;
+      }
+
+      /* Form elements */
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        background-color: var(--bg);
+        border: 1px solid var(--text);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 16px;
+        transition: border-color 0.2s;
+      }
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        border-color: var(--primary);
+        outline: none;
+      }
+
+      /* Captcha style */
+      .captcha-group {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+      .captcha-group input {
+          flex-grow: 1;
+      }
+      .captcha-question {
+          background-color: var(--bg);
+          padding: 10px;
+          border-radius: 6px;
+          color: var(--accent);
+          font-weight: 700;
+          min-width: 100px;
+          text-align: center;
+      }
+
+      /* Button */
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: var(--primary);
+        border: none;
+        border-radius: 6px;
+        color: var(--bg);
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 10px;
+      }
+      button:hover {
+        background-color: #06b6d4; /* A slightly darker primary */
+      }
+
+      /* Error/Status Messages */
+      .error-message, .status-message {
+        color: #f87171; /* Red error color */
+        font-size: 13px;
+        margin-top: 5px;
+        display: none;
+        padding: 8px;
+        border-radius: 6px;
+        background-color: rgba(248, 113, 113, 0.2);
+        margin-bottom: 15px;
+      }
+      .status-message.success {
+          color: #34d399; /* Green success color */
+          background-color: rgba(52, 211, 153, 0.2);
+          display: block;
+      }
+
+      /* Screen Reader Live Region for Accessibility */
+      .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">GitPhylax</div>
+    
+    <div class="auth-container">
+      <div class="auth-tabs">
+        <a href="#" class="tab-link active" data-tab="signin">Sign In</a>
+        <a href="#" class="tab-link" data-tab="signup">Sign Up</a>
+      </div>
+
+      <p id="live-region" class="sr-only" aria-live="polite"></p>
+      <div id="status-display" class="status-message"></div>
+
+      <form id="signin-form" class="auth-form active" method="POST" action="/signin">
+        <div class="form-group">
+          <label for="signin-username">Username or Email</label>
+          <input type="text" id="signin-username" name="username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" name="password" required autocomplete="current-password" />
+        </div>
+        
+        <div class="form-group">
+            <label>Security Check</label>
+            <div class="captcha-group">
+                <span id="captcha-question-signin" class="captcha-question"></span>
+                <input type="text" id="captcha-input-signin" name="captcha" placeholder="Answer" required />
+            </div>
+            <p id="captcha-error-signin" class="error-message">Incorrect security answer. Please try again.</p>
+        </div>
+
+        <input type="hidden" name="captchanum1" id="captchanum1-signin" />
+        <input type="hidden" name="captchanum2" id="captchanum2-signin" />
+        <input type="hidden" name="captchaop" id="captchaop-signin" />
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <form id="signup-form" class="auth-form" method="POST" action="/signup">
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" name="username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="text" id="signup-email" name="email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" name="password" required />
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm">Confirm Password</label>
+          <input type="password" id="signup-confirm" name="confirm" required />
+          <p id="password-error" class="error-message">Error: Passwords do not match.</p>
+        </div>
+        
+        <div class="form-group">
+            <label>Security Check</label>
+            <div class="captcha-group">
+                <span id="captcha-question-signup" class="captcha-question"></span>
+                <input type="text" id="captcha-input-signup" name="captcha" placeholder="Answer" required />
+            </div>
+            <p id="captcha-error-signup" class="error-message">Incorrect security answer. Please try again.</p>
+        </div>
+
+        <input type="hidden" name="captchanum1" id="captchanum1-signup" />
+        <input type="hidden" name="captchanum2" id="captchanum2-signup" />
+        <input type="hidden" name="captchaop" id="captchaop-signup" />
+
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+
+    <script>
+      (function () {
+        const live = document.getElementById('live-region');
+        const statusDisplay = document.getElementById('status-display');
+        const signinForm = document.getElementById('signin-form');
+        const signupForm = document.getElementById('signup-form');
+        const tabLinks = document.querySelectorAll('.tab-link');
+
+        let currentCaptcha = {};
+
+        // --- Tab Switching Logic ---
+        tabLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetTab = this.getAttribute('data-tab');
+
+                // Update active tab link styling
+                tabLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Switch form visibility
+                document.querySelectorAll('.auth-form').forEach(form => {
+                    form.classList.remove('active');
+                });
+                document.getElementById(targetTab + '-form').classList.add('active');
+
+                initCaptcha(); // Reset captcha on tab switch
+                statusDisplay.style.display = 'none'; // Clear status message
+            });
+        });
+
+        // --- Captcha Generator ---
+        function initCaptcha() {
+            // Generates a simple addition or subtraction problem
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const operator = Math.random() < 0.5 ? '+' : '-';
+            
+            // Calculate the actual answer
+            const answer = operator === '+' ? num1 + num2 : num1 - num2;
+            
+            currentCaptcha = { num1, num2, operator, answer };
+
+            const question = `${num1} ${operator} ${num2} = ?`;
+
+            // Update questions on both forms
+            document.getElementById('captcha-question-signin').textContent = question;
+            document.getElementById('captcha-question-signup').textContent = question;
+
+            // Update hidden inputs for server-side validation
+            document.getElementById('captchanum1-signin').value = num1;
+            document.getElementById('captchanum2-signin').value = num2;
+            document.getElementById('captchaop-signin').value = operator;
+
+            document.getElementById('captchanum1-signup').value = num1;
+            document.getElementById('captchanum2-signup').value = num2;
+            document.getElementById('captchaop-signup').value = operator;
+        }
+
+        // Initialize on load
+        initCaptcha();
+
+        // --- Universal Form Submission Handler ---
+        async function handleFormSubmission(e, form, actionUrl) {
+            e.preventDefault();
+            const formData = new URLSearchParams(new FormData(form));
+            
+            // Clear previous errors/status
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            statusDisplay.style.display = 'none';
+            statusDisplay.classList.remove('success');
+
+            try {
+                const response = await fetch(actionUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData,
+                });
+
+                // --- Handle Sign In Response ---
+                if (actionUrl === '/signin') {
+                    if (response.ok) {
+                        const result = await response.json();
+                        statusDisplay.textContent = 'Login successful! Redirecting...';
+                        statusDisplay.classList.add('success');
+                        statusDisplay.style.display = 'block';
+                        live.textContent = 'Login successful. Redirecting.';
+                        // KEY STEP: Redirect to the main page /explorer
+                        setTimeout(() => {
+                           window.location.href = result.redirect || '/explorer'; 
+                        }, 500);
+                        
+                    } else {
+                        const errorText = await response.text();
+                        if (errorText === 'CAPTCHA_FAIL') {
+                            document.getElementById('captcha-error-signin').style.display = 'block';
+                            live.textContent = 'Error: Incorrect security answer on sign in.';
+                            initCaptcha(); // New captcha on failure
+                        } else {
+                            statusDisplay.textContent = 'Login failed. Please check your credentials.';
+                            statusDisplay.style.display = 'block';
+                            live.textContent = 'Login failed.';
+                        }
+                    }
+                } 
+                
+                // --- Handle Sign Up Response ---
+                else if (actionUrl === '/signup') {
+                    if (response.ok) {
+                        statusDisplay.textContent = 'Account Created Successfully! Please Sign In.';
+                        statusDisplay.classList.add('success');
+                        statusDisplay.style.display = 'block';
+                        live.textContent = 'Account created successfully.';
+                        // Switch to signin tab after successful signup
+                        document.querySelector('[data-tab="signin"]').click();
+                    } else {
+                        const errorText = await response.text();
+                        if (errorText === 'PASSWORD_MISMATCH') {
+                            document.getElementById('password-error').style.display = 'block';
+                            live.textContent = 'Error: Passwords do not match.';
+                        } else if (errorText === 'CAPTCHA_FAIL') {
+                            document.getElementById('captcha-error-signup').style.display = 'block';
+                            live.textContent = 'Error: Incorrect security answer on sign up.';
+                            initCaptcha(); // New captcha on failure
+                        } else if (errorText === 'USER_EXISTS') {
+                            statusDisplay.textContent = 'Signup failed. User already exists.';
+                            statusDisplay.style.display = 'block';
+                            live.textContent = 'Signup failed. User already exists.';
+                        } else {
+                            statusDisplay.textContent = 'Signup failed. Please try again.';
+                            statusDisplay.style.display = 'block';
+                            live.textContent = 'Signup failed.';
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                statusDisplay.textContent = 'A network error occurred. Please try again later.';
+                statusDisplay.style.display = 'block';
+                live.textContent = 'Network error occurred.';
+            }
+        }
+
+        // Attach event listeners to forms
+        signinForm.addEventListener('submit', (e) => handleFormSubmission(e, signinForm, '/signin'));
+        signupForm.addEventListener('submit', (e) => handleFormSubmission(e, signupForm, '/signup'));
+        
+      })();
+    </script>
+  </body>
+</html>

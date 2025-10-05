@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Contributors List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cont.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Simple styling to make the name/points look clickable */
+        .contributor-list-item:hover {
+            background-color: #1a222c; /* Slightly darker hover */
+            cursor: pointer;
+        }
+        
+        .cont-main {
+            padding-top: 24px;
+        }
+        
+        .contributor-header {
+            color: #c9d1d9;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        /* Contributor List Styling (Reuses issue-list container for border/background) */
+        .contributor-list-container {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        /* The contributor.css file contains the rest of the styling */
+    </style>
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="container global-nav">
+            <nav class="nav-left">
+                <a href="/explorer" class="github-logo"><i class="fa-brands fa-github fa-2x"></i></a>
+                <a href="/explorer">Code Explorer</a>
+                <a href="/issues">Issues</a>
+                <a href="/pulls">Pull Requests</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/status">Status Board</a>
+                <a href="/contributors">Contributors</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search or jump to...">
+                    <span>/</span>
+                </div>
+                <button class="sign-in-btn">Sign in</button>
+                <button class="sign-up-btn">Sign up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="repo-header-bar">
+        <div class="container repo-header-content">
+            <h1 class="repo-name"><i class="fa-solid fa-book"></i> GitPhylax / main-repo</h1>
+            <nav class="repo-tabs">
+                <a href="/explorer"><i class="fa-solid fa-code"></i> Code</a>
+                <a href="/issues"><i class="fa-solid fa-circle-dot"></i> Issues <span class="badge">12</span></a>
+                <a href="/pulls"><i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="badge">5</span></a>
+                <a href="/analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="/status"><i class="fa-solid fa-table-list"></i> Status Board</a>
+                <a href="/contributors" class="active"><i class="fa-solid fa-users"></i> Contributors</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container cont-main">
+        <h1 class="contributor-header">Top 5 Project Contributors (Ranked by EXP)</h1>
+        
+        <div class="contributor-list-container">
+            <li class="contributor-list-item">
+                <div class="issue-details">
+                    <h3 class="issue-title contributor-name-link">Sarah Chen <span class="rank-tag">#1</span></h3>
+                    <p class="issue-meta">35 completed tasks</p>
+                </div>
+                <span class="points-badge">1500 <small>EXP</small></span>
+            </li>
+
+            <li class="contributor-list-item">
+                <div class="issue-details">
+                    <h3 class="issue-title contributor-name-link">Mike Johnson <span class="rank-tag">#2</span></h3>
+                    <p class="issue-meta">28 completed tasks</p>
+                </div>
+                <span class="points-badge">1180 <small>EXP</small></span>
+            </li>
+
+            <li class="contributor-list-item">
+                <div class="issue-details">
+                    <h3 class="issue-title contributor-name-link">Alex Rodriguez <span class="rank-tag">#3</span></h3>
+                    <p class="issue-meta">22 completed tasks</p>
+                </div>
+                <span class="points-badge">980 <small>EXP</small></span>
+            </li>
+            
+            <li class="contributor-list-item">
+                <div class="issue-details">
+                    <h3 class="issue-title contributor-name-link">Emma Wilson <span class="rank-tag">#4</span></h3>
+                    <p class="issue-meta">15 completed tasks</p>
+                </div>
+                <span class="points-badge">720 <small>EXP</small></span>
+            </li>
+
+            <li class="contributor-list-item">
+                <div class="issue-details">
+                    <h3 class="issue-title contributor-name-link">Liam O'Connell <span class="rank-tag">#5</span></h3>
+                    <p class="issue-meta">10 completed tasks</p>
+                </div>
+                <span class="points-badge">500 <small>EXP</small></span>
+            </li>
+        </div>
+        
+    </main>
+</body>
+</html>

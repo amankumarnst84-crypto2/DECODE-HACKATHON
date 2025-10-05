@@ -1,0 +1,389 @@
+/* Base Reset and Global Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0d1117; /* GitHub's main background color */
+    color: #24292f;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: #0366d6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ========================================================= */
+/* 1. Global Header (Black Bar) */
+/* ========================================================= */
+
+.global-header {
+    background-color: #24292f; /* GitHub's dark header color */
+    color: #fff;
+    padding: 8px 0;
+}
+
+.global-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-left a {
+    color: #fff;
+    margin-right: 16px;
+    padding: 4px 0;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-left a:hover {
+    color: #c9d1d9; /* Lighter white on hover */
+}
+
+.github-logo i {
+    color: #fff;
+    margin-right: 0;
+}
+
+.search-box {
+    position: relative;
+    margin-right: 20px;
+}
+
+.search-box input {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #fff;
+    width: 200px;
+    font-size: 14px;
+    transition: width 0.3s, background-color 0.2s;
+}
+
+.search-box input:focus {
+    width: 300px; /* Expand on focus */
+    background-color: #161b22;
+    border-color: #58a6ff;
+    outline: none;
+}
+
+.search-box span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b949e;
+    font-size: 12px;
+}
+
+.sign-in-btn, .sign-up-btn {
+    background-color: transparent;
+    border: 1px solid #30363d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: background-color 0.2s;
+}
+
+.sign-up-btn {
+    background-color: #3fb950; /* Green for signup */
+    border-color: #3fb950;
+    color: #0d1117;
+}
+
+.sign-in-btn:hover {
+    background-color: #30363d;
+}
+
+.sign-up-btn:hover {
+    background-color: #238636;
+    border-color: #238636;
+    color: #fff;
+}
+
+/* ========================================================= */
+/* 2. Repository Header Bar (Below Global Header) */
+/* ========================================================= */
+
+.repo-header-bar {
+    background-color: #0d1117;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    padding-top: 10px; /* Adjusted padding */
+}
+
+.repo-header-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.repo-name {
+    color: #58a6ff; /* Link Blue */
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 10px 0;
+}
+
+.repo-name i {
+    color: #8b949e; /* Muted Icon */
+    margin-right: 8px;
+}
+
+/* Repository Tabs (Code, Issues, PRs, etc.) */
+.repo-tabs {
+    display: flex;
+    gap: 16px;
+}
+
+.repo-tabs a {
+    color: #c9d1d9; /* Light text */
+    padding: 8px 0;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.repo-tabs a i {
+    margin-right: 6px;
+}
+
+.repo-tabs a.active,
+.repo-tabs a:hover {
+    color: #58a6ff;
+    border-bottom-color: #f79009; /* Project Accent Orange for active tab */
+}
+
+.repo-tabs .active {
+    color: #f79009; /* Set active text color to accent orange */
+    border-bottom-color: #f79009;
+}
+
+.badge {
+    background-color: #30363d;
+    color: #c9d1d9;
+    padding: 2px 8px;
+    border-radius: 2em;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+
+/* ========================================================= */
+/* 3. Issue List Main Content Styles (Used by Issues/PRs) */
+/* ========================================================= */
+
+.issues-main {
+    padding-top: 24px;
+}
+
+/* Header/Filter Bar for Issues and PRs */
+.issues-header-bar {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.state-tabs {
+    display: flex;
+    gap: 16px;
+}
+
+.state-tabs .tab {
+    color: #dadada;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.state-tabs .tab i {
+    margin-right: 4px;
+}
+
+.state-tabs .tab.active {
+    color: #c9d1d9;
+    border-bottom: 2px solid #f79009; /* Active tab underline */
+}
+
+.state-tabs .tab span {
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.sort-options a {
+    color: #dadada;
+    margin-left: 16px;
+    font-size: 14px;
+}
+
+.sort-options .newest-option {
+    font-weight: 600;
+}
+
+.newest-option i {
+    margin-left: 4px;
+}
+
+.new-issue-btn {
+    background-color: #3fb950;
+    border: 1px solid #3fb950;
+    color: #0d1117;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 20px;
+    transition: background-color 0.2s;
+}
+
+.new-issue-btn:hover {
+    background-color: #238636;
+    border-color: #238636;
+    color: #fff;
+}
+
+/* Individual Issue Item */
+.issues-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-top: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.issue-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-top: 1px solid #30363d;
+    transition: background-color 0.2s;
+}
+
+.issues-list .issue-item:first-child {
+    border-top: none;
+}
+
+.issue-item:hover {
+    background-color: #1a222c; /* Slightly darker hover */
+}
+
+.issue-details {
+    flex-grow: 1;
+    margin-left: 12px;
+}
+
+.issue-title {
+    color: #58a6ff; /* Link Blue */
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.issue-meta {
+    color: #8b949e; /* Muted gray text */
+    font-size: 12px;
+    margin: 0;
+}
+
+.issue-meta a {
+    color: #c9d1d9; /* Lighter white for usernames */
+}
+
+/* Issue/PR Icons */
+.open-icon {
+    color: #3fb950; /* Green dot for open issues */
+    font-size: 14px;
+    min-width: 14px;
+}
+
+.closed-icon {
+    color: #a371f7; /* Purple checkmark for closed issues */
+    font-size: 14px;
+    min-width: 14px;
+}
+
+.closed-issue .issue-title {
+    color: #8b949e; /* Muted title for closed issues */
+}
+
+/* Labels */
+.issue-labels {
+    margin-left: auto;
+    margin-right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.label {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2em;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.label.bug {
+    background-color: #f85149; /* Red */
+    color: #fff;
+}
+
+.label.enhancement {
+    background-color: #a371f7; /* Purple */
+    color: #fff;
+}
+
+.label.backend {
+    background-color: #58a6ff; /* Blue */
+    color: #fff;
+}
+
+.label.critical {
+    background-color: #f59e0b; /* Orange */
+    color: #0d1117;
+}
+
+.label.new-feature {
+    background-color: #22d3ee; /* Teal */
+    color: #0d1117;
+}
+
+/* Comment Count */
+.comment-count {
+    color: #8b949e;
+    font-size: 12px;
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.comment-count i {
+    margin-right: 4px;
+}

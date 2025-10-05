@@ -1,0 +1,36 @@
+/* ========================================================= */
+/* 7. Pull Request Specific Styles (Appended) */
+/* ========================================================= */
+
+/* Note: Pull Request items reuse .issue-item and .issue-title styling,
+   but we need to define new icons for PR states. */
+
+/* Open Pull Request Icon (Blue Icon) */
+.open-pr-icon {
+    color: #58a6ff; /* GitHub's standard blue for open PRs */
+    margin-right: 12px;
+    font-size: 16px;
+    min-width: 16px;
+}
+
+/* Draft Pull Request Icon (Gray/Muted Icon) */
+.draft-pr-icon {
+    color: #8b949e; /* Muted gray for draft/pending */
+    margin-right: 12px;
+    font-size: 16px;
+    min-width: 16px;
+}
+
+/* Merged Pull Request Icon (Purple Icon) */
+.merged-pr-icon {
+    color: #a371f7; /* GitHub's standard purple for merged PRs */
+    margin-right: 12px;
+    font-size: 16px;
+    min-width: 16px;
+}
+
+/* Override the default button text for New Pull Request */
+.new-issue-btn:hover {
+    /* Optional: slightly darken the primary button on hover */
+    background-color: #3fb950;
+}

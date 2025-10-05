@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pull Requests Clone (Dark Mode)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="container global-nav">
+            <nav class="nav-left">
+                <a href="/explorer" class="github-logo"><i class="fa-brands fa-github fa-2x"></i></a>
+                <a href="/explorer">Code Explorer</a>
+                <a href="/issues">Issues</a>
+                <a href="/pulls">Pull Requests</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/status">Status Board</a>
+                <a href="/contributors">Contributors</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search or jump to...">
+                    <span>/</span>
+                </div>
+                <button class="sign-in-btn">Sign in</button>
+                <button class="sign-up-btn">Sign up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="repo-header-bar">
+        <div class="container repo-header-content">
+            <h1 class="repo-name"><i class="fa-solid fa-book"></i> GitPhylax / main-repo</h1>
+            <nav class="repo-tabs">
+                <a href="/explorer"><i class="fa-solid fa-code"></i> Code</a>
+                <a href="/issues"><i class="fa-solid fa-circle-dot"></i> Issues <span class="badge">12</span></a>
+                <a href="/pulls" class="active"><i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="badge">5</span></a>
+                <a href="/analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="/status"><i class="fa-solid fa-table-list"></i> Status Board</a>
+                <a href="/contributors"><i class="fa-solid fa-users"></i> Contributors</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container issues-main">
+        <div class="issues-header-bar">
+            <div class="state-tabs">
+                <a href="#" class="tab active"><i class="fa-solid fa-code-pull-request"></i> <span>5 Open</span></a>
+                <a href="#" class="tab"><i class="fa-solid fa-code-merge"></i> <span>8 Merged</span></a>
+                <a href="#" class="tab"><i class="fa-solid fa-circle-xmark"></i> <span>3 Closed</span></a>
+            </div>
+            <div class="sort-options">
+                <a href="#">Labels</a>
+                <a href="#">Milestones</a>
+                <a href="#">Assignee</a>
+                <a href="#" class="newest-option">Newest <i class="fa-solid fa-caret-down"></i></a>
+                <button class="new-issue-btn">New Pull Request</button>
+            </div>
+        </div>
+
+        <ul class="issues-list">
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-code-pull-request open-pr-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Feature: Implement new User Profile page UI (WIP)</h3>
+                    <p class="issue-meta">#48 &middot; Sarah Chen opened 1 hour ago</p>
+                </div>
+                <div class="issue-labels">
+                    <span class="label enhancement">frontend</span>
+                    <span class="label new-feature">new-feature</span>
+                </div>
+            </li>
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-code-pull-request open-pr-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Fix: Database connection timeout in high load scenario</h3>
+                    <p class="issue-meta">#47 &middot; Alex Rodriguez opened 3 days ago</p>
+                </div>
+                <div class="issue-labels">
+                    <span class="label bug">bug</span>
+                    <span class="label critical">critical</span>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 3</span>
+            </li>
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-code-pull-request draft-pr-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Draft: Styling updates for Booking Page components</h3>
+                    <p class="issue-meta">#44 &middot; Sahtya98 opened on Sep 25, 2024</p>
+                </div>
+            </li>
+
+            <li class="issue-item">
+                <i class="fa-solid fa-code-pull-request open-pr-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Fix: Highlight Navigation bar links on hover</h3>
+                    <p class="issue-meta">#43 &middot; ash0007 opened on Jul 6, 2023</p>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 1</span>
+            </li>
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-code-merge merged-pr-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Hotfix: Resolve critical CSS bug in mobile view</h3>
+                    <p class="issue-meta">#42 &middot; imran-imtiaz88 merged 2 days ago</p>
+                </div>
+            </li>
+        </ul>
+        
+    </main>
+</body>
+</html>

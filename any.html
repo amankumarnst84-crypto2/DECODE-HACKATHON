@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Analytics Dashboard (Dark Mode)</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* CSS Specific to the Analytics Dashboard */
+        .analytics-main {
+            padding-top: 24px;
+        }
+
+        .dashboard-header {
+            color: #c9d1d9;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+        }
+        
+        /* Adjusting layout for larger screens */
+        @media (min-width: 768px) {
+            .chart-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .chart-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 20px;
+        }
+
+        .chart-card h2 {
+            color: #c9d1d9;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="container global-nav">
+            <nav class="nav-left">
+                <a href="/explorer" class="github-logo"><i class="fa-brands fa-github fa-2x"></i></a>
+                <a href="/explorer">Code Explorer</a>
+                <a href="/issues">Issues</a>
+                <a href="/pulls">Pull Requests</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/status">Status Board</a>
+                <a href="/contributors">Contributors</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search or jump to...">
+                    <span>/</span>
+                </div>
+                <button class="sign-in-btn">Sign in</button>
+                <button class="sign-up-btn">Sign up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="repo-header-bar">
+        <div class="container repo-header-content">
+            <h1 class="repo-name"><i class="fa-solid fa-book"></i> GitPhylax / main-repo</h1>
+            <nav class="repo-tabs">
+                <a href="/explorer"><i class="fa-solid fa-code"></i> Code</a>
+                <a href="/issues"><i class="fa-solid fa-circle-dot"></i> Issues <span class="badge">12</span></a>
+                <a href="/pulls"><i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="badge">5</span></a>
+                <a href="/analytics" class="active"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="/status"><i class="fa-solid fa-table-list"></i> Status Board</a>
+                <a href="/contributors"><i class="fa-solid fa-users"></i> Contributors</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container analytics-main">
+        <h1 class="dashboard-header">Project Health Dashboard</h1>
+
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <h2>Issue Status Distribution</h2>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Top Contributor Commits</h2>
+                <canvas id="contributorChart"></canvas>
+            </div>
+
+            <div class="chart-card" style="grid-column: 1 / -1;">
+                <h2>Monthly Task Completion Trend</h2>
+                <canvas id="trendChart"></canvas>
+            </div>
+
+        </div>
+        
+    </main>
+
+    <script>
+        const chartColors = {
+            open: '#58a6ff',       // GitHub Blue
+            closed: '#a371f7',     // GitHub Purple (Merged/Closed)
+            bug: '#f85149',        // GitHub Red
+            enhancement: '#3fb950',// GitHub Green
+            primary: '#22d3ee',    // Project Teal
+            success: '#3fb950',    // Project Green
+            text: '#c9d1d9',       // Light text
+            grid: '#30363d',       // Grid lines
+        };
+
+        const globalChartOptions = {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: chartColors.text
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: chartColors.grid },
+                    ticks: { color: chartColors.text }
+                },
+                y: {
+                    grid: { color: chartColors.grid },
+                    ticks: { color: chartColors.text },
+                    beginAtZero: true
+                }
+            }
+        };
+
+        // Function to create the Status Chart (Doughnut)
+        function createStatusChart() {
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            
+            const data = {
+                labels: ['Open Issues (12)', 'Closed Issues (25)', 'Open PRs (5)', 'Merged PRs (8)'],
+                datasets: [{
+                    label: 'Items by Status',
+                    data: [12, 25, 5, 8],
+                    backgroundColor: [
+                        chartColors.open,
+                        chartColors.success,
+                        chartColors.primary,
+                        chartColors.closed,
+                    ],
+                    hoverOffset: 4
+                }]
+            };
+
+            const doughnutOptions = {
+                ...globalChartOptions,
+                scales: {}, // Disable scales for doughnut chart
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: chartColors.text }
+                    }
+                }
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: doughnutOptions
+            });
+        }
+
+        // Function to create the Contributor Chart (Bar)
+        function createContributorChart() {
+            const ctx = document.getElementById('contributorChart').getContext('2d');
+            
+            // Mock data for top 5 contributors
+            const contributorData = {
+                'Sarah Chen': 157,
+                'Alex Rodriguez': 112,
+                'Mike Johnson': 88,
+                'Emma Wilson': 65,
+                'Liam O\'Connell': 42
+            };
+
+            const data = {
+                labels: Object.keys(contributorData),
+                datasets: [{
+                    label: 'Commits in Last 6 Months',
+                    data: Object.values(contributorData),
+                    backgroundColor: chartColors.primary,
+                    borderColor: chartColors.primary,
+                    borderWidth: 1,
+                    barThickness: 20
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: globalChartOptions
+            });
+        }
+        
+        // Function to create the Completion Trend Chart (Line)
+        function createTrendChart() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            
+            const data = {
+                labels: ['Apr 2024', 'May 2024', 'Jun 2024', 'Jul 2024', 'Aug 2024', 'Sep 2024'],
+                datasets: [{
+                    label: 'Tasks Completed',
+                    data: [12, 19, 3, 5, 2, 7], // Mock completion data over 6 months
+                    fill: false,
+                    borderColor: chartColors.success,
+                    tension: 0.1
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'line',
+                data: data,
+                options: globalChartOptions
+            });
+        }
+
+        // Initialize all charts on load
+        window.onload = function() {
+            createStatusChart();
+            createContributorChart();
+            createTrendChart();
+        };
+
+    </script>
+</body>
+</html>

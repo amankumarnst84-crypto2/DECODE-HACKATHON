@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="container global-nav">
+            <nav class="nav-left">
+                <a href="/explorer" class="github-logo"><i class="fa-brands fa-github fa-2x"></i></a>
+                <a href="/explorer">Code Explorer</a>
+                <a href="/issues">Issues</a>
+                <a href="/pulls">Pull Requests</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/status">Status Board</a>
+                <a href="/contributors">Contributors</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search or jump to...">
+                    <span>/</span>
+                </div>
+                <button class="sign-in-btn">Sign in</button>
+                <button class="sign-up-btn">Sign up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="repo-header-bar">
+        <div class="container repo-header-content">
+            <h1 class="repo-name"><i class="fa-solid fa-book"></i> GitPhylax / main-repo</h1>
+            <nav class="repo-tabs">
+                <a href="/explorer"><i class="fa-solid fa-code"></i> Code</a>
+                <a href="/issues" class="active"><i class="fa-solid fa-circle-dot"></i> Issues <span class="badge">12</span></a>
+                <a href="/pulls"><i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="badge">5</span></a>
+                <a href="/analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="/status"><i class="fa-solid fa-table-list"></i> Status Board</a>
+                <a href="/contributors"><i class="fa-solid fa-users"></i> Contributors</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container issues-main">
+        <div class="issues-header-bar">
+            <div class="state-tabs">
+                <a href="#" class="tab active"><i class="fa-solid fa-circle-dot"></i> <span>12 Open</span></a>
+                <a href="#" class="tab"><i class="fa-solid fa-circle-check"></i> <span>25 Closed</span></a>
+            </div>
+            <div class="sort-options">
+                <a href="#">Labels</a>
+                <a href="#">Milestones</a>
+                <a href="#">Assignee</a>
+                <a href="#" class="newest-option">Newest <i class="fa-solid fa-caret-down"></i></a>
+                <button class="new-issue-btn">New Issue</button>
+            </div>
+        </div>
+
+        <ul class="issues-list">
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Mobile: Navigation bar disappears on scroll after v2.0 update</h3>
+                    <p class="issue-meta">#21 &middot; Opened by <a href="#">user-reporter-1</a> 5 hours ago</p>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 5</span>
+            </li>
+            
+            <li class="issue-item closed-issue">
+                <i class="fa-solid fa-circle-check closed-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">FIXED: Critical backend database connection error (v2.1)</h3>
+                    <p class="issue-meta">#20 &middot; Closed by <a href="#">Alex Rodriguez</a> 1 day ago</p>
+                </div>
+            </li>
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Refactor: Update API call syntax to match modern fetch standards</h3>
+                    <p class="issue-meta">#19 &middot; Opened by <a href="#">Sarah Chen</a> on Sep 20, 2024</p>
+                </div>
+                <div class="issue-labels">
+                    <span class="label enhancement">enhancement</span>
+                    <span class="label backend">backend</span>
+                </div>
+            </li>
+            
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Feat: Add dark mode toggle to user profile settings</h3>
+                    <p class="issue-meta">#18 &middot; Opened by <a href="#">Mike Johnson</a> on Aug 15, 2024</p>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 1</span>
+            </li>
+
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Footer missing on /about page</h3>
+                    <p class="issue-meta">#10 &middot; ash0007 opened on Jul 6, 2023</p>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 2</span>
+            </li>
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Booking page</h3>
+                    <p class="issue-meta">#8 &middot; Sahtya98 opened on May 13, 2023</p>
+                </div>
+                <span class="comment-count"><i class="fa-regular fa-comment"></i> 1</span>
+            </li>
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Booking page</h3>
+                    <p class="issue-meta">#7 &middot; Sahtya98 opened on May 13, 2023</p>
+                </div>
+            </li>
+            <li class="issue-item">
+                <i class="fa-solid fa-circle-dot open-icon"></i>
+                <div class="issue-details">
+                    <h3 class="issue-title">Google Map</h3>
+                    <p class="issue-meta">#6 &middot; pooranjayb opened on Feb 20, 2022</p>
+                </div>
+            </li>
+        </ul>
+        
+    </main>
+</body>
+</html>
